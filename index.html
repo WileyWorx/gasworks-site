@@ -213,6 +213,7 @@
           <span class="nav-toggle__bar"></span>
         </button>
         <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a class="site-nav__link" href="portfolio.html">Work</a>
           <a class="site-nav__link" href="process.html">Process</a>
           <a class="site-nav__cta" href="#contact">Contact</a>
         </nav>
@@ -388,10 +389,12 @@
             <span class="hero__title-line" data-reveal style="--reveal-delay: 0.06s">Crafted Stories</span>
             <span class="hero__title-line hero__title-accent" data-reveal style="--reveal-delay: 0.14s">Come as you are.</span>
           </h1>
+          <p class="hero__lede" data-reveal style="--reveal-delay: 0.18s">Commercials, brand films and social campaigns for brands and agencies.</p>
           <div class="hero__actions" data-reveal style="--reveal-delay: 0.22s">
             <span class="magnetic-wrap" data-magnetic>
               <a class="btn btn--primary" href="#contact">Tell us what you’re making</a>
             </span>
+            <a class="btn btn--ghost" href="plan">Plan a campaign</a>
           </div>
         </div>
         </div>
@@ -566,7 +569,7 @@
           <p class="inquiry-card__reachout">
             <a class="inquiry-card__link" href="mailto:hello@wearegasworks.com">hello@wearegasworks.com</a>
           </p>
-          <form class="inquiry-form" data-inquiry-form action="#" method="post">
+          <form class="inquiry-form" data-inquiry-form action="/api/contact" method="post">
             <div class="inquiry-form__grid">
               <div class="inquiry-form__field">
                 <label class="inquiry-form__label" for="inquiry-name">Name</label>
@@ -592,7 +595,7 @@
                 />
               </div>
               <div class="inquiry-form__field">
-                <label class="inquiry-form__label" for="inquiry-phone">Phone</label>
+                <label class="inquiry-form__label" for="inquiry-phone">Phone <span class="inquiry-form__optional">(optional)</span></label>
                 <input
                   class="inquiry-form__input"
                   id="inquiry-phone"
@@ -600,7 +603,6 @@
                   type="tel"
                   autocomplete="tel"
                   inputmode="tel"
-                  required
                   placeholder="(555) 123-4567"
                 />
               </div>
@@ -640,6 +642,11 @@
                 ></textarea>
               </div>
             </div>
+            <!-- Honeypot: people never see or fill this. -->
+            <div class="inquiry-form__trap" aria-hidden="true">
+              <label for="inquiry-fax">Fax</label>
+              <input id="inquiry-fax" name="fax" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="inquiry-form__actions">
               <button type="submit" class="btn btn--primary inquiry-form__submit">Send it over</button>
             </div>
@@ -652,8 +659,8 @@
             tabindex="-1"
             hidden
           >
-            <p class="inquiry-success__title">Opening your email…</p>
-            <p class="inquiry-success__body">
+            <p class="inquiry-success__title" data-inquiry-title>Opening your email…</p>
+            <p class="inquiry-success__body" data-inquiry-body>
               We filled in a note for you to send. If nothing popped open, just email
               <a class="inquiry-card__link" href="mailto:hello@wearegasworks.com">hello@wearegasworks.com</a>.
               Same inbox either way.
@@ -683,6 +690,10 @@
         </p>
         <nav class="footer__nav" aria-label="Footer links">
           <a class="footer__link" href="process.html">Process</a>
+          <span class="footer__sep" aria-hidden="true">·</span>
+          <a class="footer__link" href="plan">Plan a campaign</a>
+          <span class="footer__sep" aria-hidden="true">·</span>
+          <a class="footer__link" href="/privacy">Privacy</a>
           <span class="footer__sep" aria-hidden="true">·</span>
           <a class="footer__link" href="#contact">Say hey</a>
           <span class="footer__sep" aria-hidden="true">·</span>

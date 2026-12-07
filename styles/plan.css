@@ -274,6 +274,27 @@
   border-radius: var(--radius-sm);
 }
 
+.plan-work__item {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.plan-work__cap,
+.plan-work__note {
+  margin: var(--space-xs) 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.plan-work__note {
+  margin-top: var(--space-md);
+}
+
+.plan-agency {
+  padding: var(--space-2xl) 0 0;
+}
+
 .plan-get {
   padding: var(--space-2xl) 0 var(--space-3xl);
 }
@@ -322,7 +343,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .plan-work__img--wide {
+  .plan-work__item--wide {
     grid-column: 1 / -1;
   }
 
@@ -351,13 +372,12 @@
 
   .plan-work__grid {
     grid-template-columns: 2.06fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    align-items: start;
   }
 
-  .plan-work__img--wide {
+  .plan-work__item--wide {
     grid-column: 1;
     grid-row: 1 / 3;
-    height: 100%;
   }
 }
 

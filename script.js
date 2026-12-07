@@ -606,7 +606,9 @@
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
     );
     revealEls.forEach(function (el) {
-      io.observe(el);
+      /* The hero is always on screen at load. Waiting on scroll hid its buttons on phones. */
+      if (hero && hero.contains(el)) el.classList.add("is-visible");
+      else io.observe(el);
     });
   } else {
     revealEls.forEach(function (el) {
@@ -1074,6 +1076,8 @@
 
     function warmPortfolioVideo(block) {
       if (!block || reduceMotion) return;
+      /* These files run to 47MB. Touch screens only load the one that was tapped. */
+      if (!finePointer && activePreviewBlock !== block) return;
       const video = block.querySelector(".portfolio-card__video");
       const videoSrc = block.getAttribute("data-video");
       if (!video || !videoSrc) return;
@@ -1101,7 +1105,7 @@
       });
     }
 
-    hoverMediaBlocks.forEach(function (block) {
+    hoverMediaBlocks.forEach(function (block, index) {
       const posterSrc = block.getAttribute("data-poster");
       const videoSrc = block.getAttribute("data-video");
       if (!posterSrc && !videoSrc) return;
@@ -1110,7 +1114,8 @@
       poster.className = "portfolio-card__poster";
       poster.alt = "";
       poster.decoding = "async";
-      poster.loading = "lazy";
+      poster.loading = index < 2 ? "eager" : "lazy";
+      if (index < 2) poster.fetchPriority = "high";
       if (posterSrc) poster.src = posterSrc;
       poster.addEventListener("error", function () {
         poster.classList.add("is-missing");
@@ -1287,7 +1292,7 @@
     });
   }
 
-  /* ——— Contact form — hands off to the visitor's email client (no silent loss) ——— */
+  /* ——— Contact form — sends to us; opens the visitor's email client if that fails (no silent loss) ——— */
   const inquiryRoot = document.querySelector("[data-inquiry-root]");
   const inquiryForm = document.querySelector("[data-inquiry-form]");
   const inquirySuccess = document.querySelector("[data-inquiry-success]");
@@ -1322,16 +1327,25 @@
         encodeURIComponent(lines.join("\n"));
 
       if (submitBtn) submitBtn.disabled = true;
-      const delayMs = reduceMotion ? 0 : 480;
-      window.setTimeout(function () {
+      const showDone = function (sent) {
+        if (sent) {
+          inquirySuccess.querySelector("[data-inquiry-title]").textContent = "Got it.";
+          inquirySuccess.querySelector("[data-inquiry-body]").textContent = "Your note is in our inbox. We’ll get back to you.";
+        }
         inquiryForm.hidden = true;
         inquirySuccess.hidden = false;
         inquiryRoot.classList.add("is-complete");
         inquirySuccess.focus();
         if (submitBtn) submitBtn.disabled = false;
-        // Open the visitor's email client with the inquiry pre-filled.
-        window.location.href = mailto;
-      }, delayMs);
+        // Not delivered: open the visitor's email client with the note filled in.
+        if (!sent) window.location.href = mailto;
+      };
+      const body = {};
+      ["name", "email", "phone", "website", "project_type", "project_brief", "fax"].forEach(function (k) { body[k] = val(k); });
+      fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { showDone(d && d.ok === true); })
+        .catch(function () { showDone(false); });
     });
   }
 
