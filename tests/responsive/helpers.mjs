@@ -6,6 +6,8 @@ export const PAGES = [
   { id: "process", path: "/process" },
   { id: "contractors", path: "/contractors" },
   { id: "portfolio", path: "/portfolio" },
+  { id: "plan", path: "/plan" },
+  { id: "privacy", path: "/privacy" },
 ];
 
 /** Fixed viewport matrix (width × height). */

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <!-- Remove noindex once the page is approved. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Plan your next campaign | Gasworks</title>
+    <meta
+      name="description"
+      content="Know what your next campaign should cost before you brief anyone. Get the Brand Video Budget Guide and a free 20 minute Campaign Planning Call."
+    />
+    <link rel="canonical" href="https://wearegasworks.com/plan" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gasworks" />
+    <meta property="og:title" content="Plan your next campaign | Gasworks" />
+    <meta
+      property="og:description"
+      content="Get the Brand Video Budget Guide and a free 20 minute Campaign Planning Call."
+    />
+    <meta property="og:url" content="https://wearegasworks.com/plan" />
+    <meta property="og:image" content="https://wearegasworks.com/media/brand/og-share.jpg" />
+    <link rel="icon" href="media/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="media/brand/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="media/brand/favicon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles/plan.css" />
+  </head>
+  <body class="intro-done page-plan">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="site-backdrop" aria-hidden="true">
+      <div class="site-backdrop__base"></div>
+      <div class="site-backdrop__orb site-backdrop__orb--1"></div>
+      <div class="site-backdrop__orb site-backdrop__orb--2"></div>
+      <div class="site-backdrop__vignette"></div>
+      <div class="site-backdrop__grain"></div>
+    </div>
+
+    <header class="site-header is-scrolled plan-header">
+      <div class="shell site-header__inner">
+        <a class="wordmark" href="/" aria-label="Gasworks home">
+          <img
+            class="wordmark__lockup"
+            src="media/brand/logo-lockup-overlap-light.png"
+            srcset="
+              media/brand/logo-lockup-overlap-light.png 1x,
+              media/brand/logo-lockup-overlap-light@2x.png 2x
+            "
+            width="84"
+            height="28"
+            alt="Gasworks"
+          />
+        </a>
+        <a class="plan-header__link" href="#start">Plan my campaign</a>
+      </div>
+    </header>
+
+    <main id="main" class="plan">
+      <section class="plan-hero">
+        <div class="shell plan-hero__grid">
+          <div class="plan-hero__copy">
+            <h1 class="plan-hero__title">
+              Know what your next campaign should cost <span class="plan-hero__accent">before you brief anyone.</span>
+            </h1>
+            <p class="plan-hero__dek">
+              Answer a few questions and get the Brand Video Budget Guide. If it’s a fit, book a free 20 minute
+              Campaign Planning Call and leave with a scope, a budget range and a plan for the ad spend behind it.
+            </p>
+            <a class="btn btn--primary plan-hero__cta" href="#start">Get the guide</a>
+          </div>
+
+          <section class="plan-card" id="start" aria-labelledby="plan-form-title">
+            <p class="plan-card__test" data-plan-test hidden>Staging copy. Nothing you enter here is saved or sent.</p>
+            <form class="plan-form" data-plan-form action="/api/lead" method="post" novalidate>
+              <div class="plan-form__head">
+                <h2 class="plan-form__title" id="plan-form-title" tabindex="-1">Tell us what you’re planning</h2>
+                <p class="plan-form__progress" data-plan-progress aria-live="polite">Step 1 of 2</p>
+              </div>
+
+              <div class="plan-form__step" data-plan-step="1">
+                <fieldset class="plan-form__set">
+                  <legend class="plan-form__legend">What do you need?</legend>
+                  <div class="plan-form__chips">
+                    <label class="plan-chip"><input type="radio" name="need" value="commercial" required /><span>A commercial or campaign</span></label>
+                    <label class="plan-chip"><input type="radio" name="need" value="brand_film" /><span>A brand film</span></label>
+                    <label class="plan-chip"><input type="radio" name="need" value="social" /><span>Paid social content</span></label>
+                    <label class="plan-chip"><input type="radio" name="need" value="agency" /><span>Agency support</span></label>
+                    <label class="plan-chip"><input type="radio" name="need" value="unsure" /><span>Not sure yet</span></label>
+                  </div>
+                  <p class="plan-form__error" data-error-for="need" hidden>Pick the closest one.</p>
+                </fieldset>
+
+                <fieldset class="plan-form__set">
+                  <legend class="plan-form__legend">What’s the budget for this project?</legend>
+                  <div class="plan-form__chips">
+                    <label class="plan-chip"><input type="radio" name="budget" value="under_20k" required /><span>Under $20K</span></label>
+                    <label class="plan-chip"><input type="radio" name="budget" value="20k_50k" /><span>$20K to $50K</span></label>
+                    <label class="plan-chip"><input type="radio" name="budget" value="50k_100k" /><span>$50K to $100K</span></label>
+                    <label class="plan-chip"><input type="radio" name="budget" value="100k_300k" /><span>$100K to $300K</span></label>
+                    <label class="plan-chip"><input type="radio" name="budget" value="300k_plus" /><span>$300K or more</span></label>
+                  </div>
+                  <p class="plan-form__error" data-error-for="budget" hidden>Pick a range. A rough one is fine.</p>
+                </fieldset>
+
+                <fieldset class="plan-form__set">
+                  <legend class="plan-form__legend">When does it need to be live?</legend>
+                  <div class="plan-form__chips">
+                    <label class="plan-chip"><input type="radio" name="timeline" value="under_1m" required /><span>Within a month</span></label>
+                    <label class="plan-chip"><input type="radio" name="timeline" value="1_3m" /><span>1 to 3 months</span></label>
+                    <label class="plan-chip"><input type="radio" name="timeline" value="3_6m" /><span>3 to 6 months</span></label>
+                    <label class="plan-chip"><input type="radio" name="timeline" value="6m_plus" /><span>Later than that</span></label>
+                  </div>
+                  <p class="plan-form__error" data-error-for="timeline" hidden>Pick a rough date.</p>
+                </fieldset>
+
+                <fieldset class="plan-form__set">
+                  <legend class="plan-form__legend">Have you hired a production company before?</legend>
+                  <div class="plan-form__chips">
+                    <label class="plan-chip"><input type="radio" name="hired" value="often" required /><span>Yes, regularly</span></label>
+                    <label class="plan-chip"><input type="radio" name="hired" value="once" /><span>Once or twice</span></label>
+                    <label class="plan-chip"><input type="radio" name="hired" value="never" /><span>Not yet</span></label>
+                  </div>
+                  <p class="plan-form__error" data-error-for="hired" hidden>Pick one.</p>
+                </fieldset>
+
+                <button type="button" class="btn btn--primary plan-form__button" data-plan-next>Next</button>
+              </div>
+
+              <div class="plan-form__step" data-plan-step="2" hidden>
+                <div class="inquiry-form__grid">
+                  <div class="inquiry-form__field">
+                    <label class="inquiry-form__label" for="plan-name">Name</label>
+                    <input class="inquiry-form__input" id="plan-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+                    <p class="plan-form__error" data-error-for="name" hidden>Add your name.</p>
+                  </div>
+                  <div class="inquiry-form__field">
+                    <label class="inquiry-form__label" for="plan-email">Work email</label>
+                    <input class="inquiry-form__input" id="plan-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required />
+                    <p class="plan-form__error" data-error-for="email" hidden>Check the email address.</p>
+                  </div>
+                  <div class="inquiry-form__field">
+                    <label class="inquiry-form__label" for="plan-role">Your role</label>
+                    <input class="inquiry-form__input" id="plan-role" name="role" type="text" autocomplete="organization-title" maxlength="100" required />
+                    <p class="plan-form__error" data-error-for="role" hidden>Add your role.</p>
+                  </div>
+                  <div class="inquiry-form__field">
+                    <label class="inquiry-form__label" for="plan-company">Company</label>
+                    <input class="inquiry-form__input" id="plan-company" name="company" type="text" autocomplete="organization" maxlength="120" required />
+                    <p class="plan-form__error" data-error-for="company" hidden>Add your company.</p>
+                  </div>
+                  <div class="inquiry-form__field">
+                    <label class="inquiry-form__label" for="plan-website">Company website</label>
+                    <input class="inquiry-form__input" id="plan-website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="200" required />
+                    <p class="plan-form__error" data-error-for="website" hidden>Add a website, like yourbrand.com.</p>
+                  </div>
+                  <div class="inquiry-form__field">
+                    <label class="inquiry-form__label" for="plan-region">Where you’re based</label>
+                    <select class="inquiry-form__select" id="plan-region" name="region" autocomplete="address-level1" data-plan-region required>
+                      <option value="">Choose one</option>
+                    </select>
+                    <p class="plan-form__error" data-error-for="region" hidden>Choose where you’re based.</p>
+                  </div>
+                </div>
+                <!-- Honeypot: people never see or fill this. -->
+                <div class="plan-form__trap" aria-hidden="true">
+                  <label for="plan-fax">Fax</label>
+                  <input id="plan-fax" name="fax" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+                <p class="plan-form__note">
+                  We’ll email you the guide and a few follow ups about your project. Reply stop any time.
+                  See our <a href="/privacy">privacy notice</a>.
+                </p>
+                <p class="plan-form__fail" data-plan-fail role="alert" hidden></p>
+                <div class="plan-form__row">
+                  <button type="button" class="btn btn--ghost plan-form__back" data-plan-back>Back</button>
+                  <button type="submit" class="btn btn--primary plan-form__button" data-plan-submit>Get the guide</button>
+                </div>
+              </div>
+            </form>
+            <noscript><p class="plan-form__fail">This form needs JavaScript. Email hello@wearegasworks.com and we’ll send the guide.</p></noscript>
+
+            <div class="plan-result" data-plan-result hidden>
+              <h2 class="plan-form__title" data-result-title tabindex="-1"></h2>
+              <p class="plan-result__body" data-result-body></p>
+              <p class="plan-result__actions">
+                <a class="btn btn--ghost" data-result-guide target="_blank" rel="noopener" hidden>Open the guide</a>
+                <a class="btn btn--primary" data-result-book target="_blank" rel="noopener" hidden>Open the calendar</a>
+              </p>
+              <div class="plan-result__calendar" data-result-calendar hidden></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="plan-work" aria-labelledby="plan-work-title">
+        <div class="shell">
+          <h2 class="section__title plan-work__title" id="plan-work-title">A full crew, built around the idea</h2>
+          <p class="section__dek plan-work__dek">
+            Director, camera, production and post, put together for your job and planned around where the work will run.
+            <a class="plan-link" href="portfolio">See the work</a>
+          </p>
+          <div class="plan-work__grid">
+            <figure class="plan-work__item plan-work__item--wide">
+              <video class="plan-work__img" src="media/mill/lincoln-spot.mp4" poster="media/mill/lincoln-spot-poster.jpg" width="860" height="484" muted loop playsinline controls preload="none" aria-label="Clip from an automotive spot"></video>
+              <figcaption class="plan-work__cap">Automotive</figcaption>
+            </figure>
+            <figure class="plan-work__item">
+              <video class="plan-work__img" src="media/mill/kiltech.mp4" poster="media/mill/kiltech-poster.jpg" width="860" height="484" muted loop playsinline controls preload="none" aria-label="Clip from a commercial"></video>
+              <figcaption class="plan-work__cap">Commercial</figcaption>
+            </figure>
+            <figure class="plan-work__item">
+              <video class="plan-work__img" src="media/mill/amici.mp4" poster="media/mill/amici-poster.jpg" width="860" height="484" muted loop playsinline controls preload="none" aria-label="Clip from a fashion spot"></video>
+              <figcaption class="plan-work__cap">Fashion</figcaption>
+            </figure>
+          </div>
+          <p class="plan-work__note">Some of these we produced front to back. On others we joined the crew.</p>
+        </div>
+      </section>
+
+      <section class="plan-agency" aria-labelledby="plan-agency-title">
+        <div class="shell">
+          <h2 class="section__title" id="plan-agency-title">At an agency?</h2>
+          <p class="section__dek plan-work__dek">
+            Keep the client and the idea. Hand us the production, or bring in a director, camera or post where your team is short.
+            Pick “Agency support” in the form and we’ll talk it through.
+            <a class="plan-link" href="#start">Start here</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="plan-get">
+        <div class="shell plan-get__grid">
+          <div>
+            <h2 class="plan-get__title">In the guide</h2>
+            <ul class="plan-get__list">
+              <li>What three real budget sizes buy: crew, days and finished pieces</li>
+              <li>How to split money between making the work and running it</li>
+              <li>What pushes a bid up, and what to cut first</li>
+              <li>The one page brief that gets you an accurate bid</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="plan-get__title">On the call</h2>
+            <ul class="plan-get__list">
+              <li>What the campaign has to do, and how you’ll measure it</li>
+              <li>A rough scope, with hero and cutdowns, for where it will run</li>
+              <li>A budget range and the next step, even if that isn’t us</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <p class="footer__brand">
+          <img
+            class="footer__brand-mark"
+            src="media/brand/logo-wordmark-light.png"
+            srcset="media/brand/logo-wordmark-light.png 1x, media/brand/logo-wordmark-light@2x.png 2x"
+            width="160"
+            height="22"
+            alt="Gasworks"
+          />
+        </p>
+        <nav class="footer__nav" aria-label="Footer links">
+          <a class="footer__link" href="/privacy">Privacy</a>
+          <span class="footer__sep" aria-hidden="true">·</span>
+          <a class="footer__link" href="mailto:hello@wearegasworks.com">hello@wearegasworks.com</a>
+        </nav>
+        <p class="footer__copy">© <span data-year>2026</span> Gasworks. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/plan.js" defer></script>
+  </body>
+</html>

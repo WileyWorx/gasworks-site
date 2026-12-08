@@ -9,3 +9,6 @@ media/brand/brand-guide-page*.png
 .github
 .gitignore
 .cursor
+tests
+scripts
+playwright.config.mjs
