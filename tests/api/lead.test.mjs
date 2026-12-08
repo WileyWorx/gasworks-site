@@ -66,6 +66,12 @@ test("social gets the calendar from $10K, everything else from $20K", async () =
     assert.equal(await route(need, "20k_50k"), "qualified");
   }
 });
+test("the guide link is never handed out", async () => {
+  for (const budget of ["under_10k", "10k_20k", "100k_300k"]) {
+    const r = await call({ ...base, budget }, { env: live });
+    assert.equal(JSON.stringify(r.json).includes("guide"), false);
+  }
+});
 test("the visitor cannot pick their own route", async () => {
   const r = await call({ ...base, budget: "under_20k", route: "qualified" }, { env: live });
   assert.equal(r.calls[0].body.lead.route, "nurture");

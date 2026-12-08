@@ -3,13 +3,14 @@
  *
  * GET  → { pixelId, mode }            public config for the page
  * POST → validates, decides the route, hands the lead to the private engine,
- *        reports to Meta, returns { ok, route, guideUrl, bookingUrl? }
+ *        reports to Meta, returns { ok, route, bookingUrl? }
  *
  * The booking link is only ever returned to a qualified lead.
+ * The guide link is never returned. A person decides who gets it, by email.
  *
  * Environment (all set in Vercel, none committed):
  *   LEAD_ENGINE_URL, LEAD_ENGINE_SECRET   where leads are stored (required in production)
- *   BOOKING_URL, GUIDE_URL
+ *   BOOKING_URL
  *   META_PIXEL_ID, META_CAPI_TOKEN, META_TEST_EVENT_CODE   optional
  */
 const crypto = require("node:crypto");
@@ -152,7 +153,7 @@ async function handler(req, res) {
     }
   }
 
-  const reply = { ok: true, route, mode: testMode ? "test" : "live", guideUrl: env.GUIDE_URL || "" };
+  const reply = { ok: true, route, mode: testMode ? "test" : "live" };
   if (route === "qualified") reply.bookingUrl = env.BOOKING_URL || "";
   return res.status(200).json(reply);
 }

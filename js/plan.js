@@ -62,7 +62,7 @@
   function show(n) {
     steps.forEach((s) => { s.hidden = s.dataset.planStep !== String(n); });
     $("[data-plan-progress]").textContent = `Step ${n} of 2`;
-    title.textContent = n === 1 ? "Tell us what you’re planning" : "Where should we send the guide?";
+    title.textContent = n === 1 ? "Tell us what you’re planning" : "How do we reach you?";
     if (moved) {
       title.focus({ preventScroll: true });
       $("#start").scrollIntoView({ block: "start" });
@@ -152,18 +152,18 @@
       if (!res.ok || !data.ok) throw new Error(data.error || "failed");
       finish(data);
     } catch {
-      fail.textContent = "That didn’t go through. Try again, or email hello@wearegasworks.com and we’ll send the guide.";
+      fail.textContent = "That didn’t go through. Try again, or email hello@wearegasworks.com.";
       fail.hidden = false;
       submit.disabled = false;
-      submit.textContent = "Get the guide";
+      submit.textContent = "Send";
     }
   });
 
   const COPY = {
-    qualified: ["You’re a fit. Pick a time.", "It’s a 20 minute call. You’ll leave with a rough scope, a budget range and a next step."],
+    qualified: ["You’re a fit. Pick a time.", "It’s a 20 minute call. You’ll leave with a rough scope, a budget range and a next step. We’ll send the guide once we’ve looked at your project."],
     qualified_wait: ["You’re a fit.", "We’ll email you within one business day to set up your Campaign Planning Call."],
     review: ["Thanks. We’ll take a look.", "We’ll read through this and reply within one business day."],
-    nurture: ["Thanks. Start with the guide.", "At this budget the guide will help more than a call with us would. It covers what to make first and how to get more out of it. When a bigger project comes up, we’d like to hear about it."],
+    nurture: ["Thanks. We’ll take a look.", "We’ll read through your project. If the guide would help, we’ll email it to you."],
   };
 
   const https = (u) => { try { return new URL(u).protocol === "https:"; } catch { return false; } };
@@ -177,14 +177,6 @@
     const t = $("[data-result-title]");
     t.textContent = head;
     $("[data-result-body]").textContent = body;
-
-    if (https(data.guideUrl)) {
-      const g = $("[data-result-guide]");
-      g.href = data.guideUrl;
-      g.hidden = false;
-    } else {
-      $("[data-result-body]").textContent += " The guide is on its way to your inbox.";
-    }
 
     if (canBook) {
       const b = $("[data-result-book]");
