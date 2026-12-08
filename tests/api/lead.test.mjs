@@ -49,6 +49,23 @@ test("under the minimum in Utah goes to a person, no calendar", async () => {
   assert.equal(r.json.route, "review");
   assert.equal("bookingUrl" in r.json, false);
 });
+test("social gets the calendar from $10K, everything else from $20K", async () => {
+  const route = async (need, budget, region = "New York") => {
+    const r = await call({ ...base, need, budget, region }, { env: live });
+    assert.equal("bookingUrl" in r.json, r.json.route === "qualified");
+    return r.json.route;
+  };
+  assert.equal(await route("social", "10k_20k"), "qualified");
+  assert.equal(await route("social", "10k_20k", "Utah"), "qualified");
+  assert.equal(await route("social", "under_10k"), "nurture");
+  assert.equal(await route("social", "under_20k"), "nurture");
+  assert.equal(await route("social", "20k_50k"), "qualified");
+  for (const need of ["commercial", "brand_film", "agency", "unsure"]) {
+    assert.equal(await route(need, "10k_20k"), "nurture");
+    assert.equal(await route(need, "under_10k", "Utah"), "review");
+    assert.equal(await route(need, "20k_50k"), "qualified");
+  }
+});
 test("the visitor cannot pick their own route", async () => {
   const r = await call({ ...base, budget: "under_20k", route: "qualified" }, { env: live });
   assert.equal(r.calls[0].body.lead.route, "nurture");
