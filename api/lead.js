@@ -3,20 +3,22 @@
  *
  * GET  → { pixelId, mode }            public config for the page
  * POST → validates, decides the route, hands the lead to the private engine,
- *        reports to Meta, returns { ok, route, guideUrl, bookingUrl? }
+ *        reports to Meta, returns { ok, route, bookingUrl? }
  *
  * The booking link is only ever returned to a qualified lead.
+ * The guide link is never returned. A person decides who gets it, by email.
  *
  * Environment (all set in Vercel, none committed):
  *   LEAD_ENGINE_URL, LEAD_ENGINE_SECRET   where leads are stored (required in production)
- *   BOOKING_URL, GUIDE_URL
+ *   BOOKING_URL
  *   META_PIXEL_ID, META_CAPI_TOKEN, META_TEST_EVENT_CODE   optional
  */
 const crypto = require("node:crypto");
 
 const OPTIONS = {
   need: ["commercial", "brand_film", "social", "agency", "unsure"],
-  budget: ["under_20k", "20k_50k", "50k_100k", "100k_300k", "300k_plus"],
+  /* under_20k is the old form's answer. Pages opened before the split still send it. */
+  budget: ["under_10k", "10k_20k", "under_20k", "20k_50k", "50k_100k", "100k_300k", "300k_plus"],
   timeline: ["under_1m", "1_3m", "3_6m", "6m_plus"],
   hired: ["often", "once", "never"],
 };
@@ -47,9 +49,12 @@ function parseLead(body) {
   return { lead, missing: [...new Set(missing)] };
 }
 
-/** Under the minimum never gets a calendar. Utah goes to a person to decide. */
+const UNDER_MIN = ["under_10k", "10k_20k", "under_20k"];
+
+/** The minimum is $20K, or $10K for social. Under it never gets a calendar. Utah goes to a person to decide. */
 function routeLead(lead) {
-  if (lead.budget !== "under_20k") return "qualified";
+  if (!UNDER_MIN.includes(lead.budget)) return "qualified";
+  if (lead.need === "social" && lead.budget === "10k_20k") return "qualified";
   return lead.region === "Utah" ? "review" : "nurture";
 }
 
@@ -148,7 +153,7 @@ async function handler(req, res) {
     }
   }
 
-  const reply = { ok: true, route, mode: testMode ? "test" : "live", guideUrl: env.GUIDE_URL || "" };
+  const reply = { ok: true, route, mode: testMode ? "test" : "live" };
   if (route === "qualified") reply.bookingUrl = env.BOOKING_URL || "";
   return res.status(200).json(reply);
 }
