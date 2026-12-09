@@ -1034,7 +1034,7 @@
     const panels = Array.from(document.querySelectorAll("[data-portfolio-panel]"));
     const track = document.querySelector("[data-portfolio-track]");
     const indicator = document.querySelector("[data-portfolio-indicator]");
-    const cats = ["spotlights", "narratives", "immersions"];
+    const cats = ["spotlights", "narratives", "immersions", "outdoor"];
     let activeCat = "spotlights";
 
     function readCatFromUrl() {
@@ -1042,6 +1042,10 @@
       const cat = params.get("cat");
       if (cat && cats.includes(cat)) return cat;
       return "spotlights";
+    }
+
+    function panelOffsetPercent(index) {
+      return index * (100 / cats.length);
     }
 
     function positionIndicator(btn) {
@@ -1063,7 +1067,16 @@
       block.classList.remove("is-previewing", "is-video-ready");
       if (video) {
         video.pause();
-        /* Keep buffer + currentTime so the next hover can resume instantly. */
+        /* A paused clip will keep downloading a 30 to 40MB file and block the
+           next hover. Cancel that fetch unless the file is already idle. */
+        if (video.networkState === 2) {
+          video.removeAttribute("src");
+          video.load();
+          video.preload = "none";
+          video.removeAttribute("data-src-bound");
+        } else {
+          video.preload = "metadata";
+        }
       }
       if (activePreviewBlock === block) activePreviewBlock = null;
     }
@@ -1077,13 +1090,12 @@
       const video = block.querySelector(".portfolio-card__video");
       const videoSrc = block.getAttribute("data-video");
       if (!video || !videoSrc) return;
+      /* Metadata only. preload=auto on every visible card queues the large
+         clips behind each other, so a hover never reaches a playable frame. */
       if (video.getAttribute("data-src-bound") !== "1") {
-        video.preload = "auto";
+        video.preload = "metadata";
         video.src = videoSrc;
         video.setAttribute("data-src-bound", "1");
-        video.load();
-      } else if (video.preload !== "auto") {
-        video.preload = "auto";
       }
     }
 
@@ -1149,39 +1161,44 @@
 
         function attemptPlay() {
           if (signal.aborted || activePreviewBlock !== block) return;
+          if (!video.paused && video.readyState >= 2) {
+            revealVideo();
+            return;
+          }
           const playPromise = video.play();
           if (playPromise && typeof playPromise.then === "function") {
-            playPromise
-              .then(function () {
-                revealVideo();
-              })
-              .catch(function () {
-                if (!signal.aborted) stopPortfolioPreview(block);
-              });
+            playPromise.then(revealVideo).catch(function (err) {
+              if (signal.aborted || activePreviewBlock !== block) return;
+              /* Buffering rejections are retried from canplay. A real policy
+                 or decode failure should leave the still in place. */
+              const name = err && err.name;
+              if (name === "NotAllowedError" || name === "NotSupportedError") {
+                stopPortfolioPreview(block);
+              }
+            });
           } else {
             revealVideo();
           }
         }
 
-        /* Reveal as soon as a frame can paint; don't wait only on "playing". */
-        video.addEventListener("playing", revealVideo, { signal, once: true });
-        video.addEventListener("canplay", attemptPlay, { signal, once: true });
-        video.addEventListener("loadeddata", attemptPlay, { signal, once: true });
+        video.addEventListener("loadeddata", revealVideo, { signal });
+        video.addEventListener("playing", revealVideo, { signal });
+        video.addEventListener("canplay", attemptPlay, { signal });
 
         warmPortfolioVideo(block);
-
-        if (video.readyState >= 2) {
-          attemptPlay();
-        }
+        /* Ask for media data only for the clip under the pointer, and call
+           play() in this same turn so the browser does not wait for a full buffer. */
+        video.preload = "auto";
+        if (video.readyState >= 2) revealVideo();
+        attemptPlay();
       }
 
-      block.addEventListener("pointerenter", startPreview);
-      block.addEventListener("pointerleave", function () {
+      /* Listen on the card. The thumbnail lifts on hover, and listening on the
+         media itself treats that 4px move as a leave and cancels playback. */
+      const hoverTarget = block.closest(".portfolio-card") || block;
+      hoverTarget.addEventListener("pointerenter", startPreview);
+      hoverTarget.addEventListener("pointerleave", function () {
         stopPortfolioPreview(block);
-      });
-      /* Start warming as the cursor approaches the card. */
-      block.addEventListener("pointerover", function () {
-        warmPortfolioVideo(block);
       });
     });
 
@@ -1234,7 +1251,7 @@
       });
 
       if (track) {
-        track.style.transform = "translate3d(-" + idx * 33.333 + "%, 0, 0)";
+        track.style.transform = "translate3d(-" + panelOffsetPercent(idx) + "%, 0, 0)";
       }
 
       const activeTab = tabs.find(function (t) {
