@@ -23,6 +23,7 @@ Hand-built static marketing site. **No frameworks, bundlers, or new dependencies
 - BEM-style class names (e.g. `.media-mill`, `.media-mill__tile`, `.media-mill__bezel`)
 - Brand fonts: Space Grotesk (display), DM Sans (body)
 - Capability lanes: Spotlights, Narratives, Immersions → `portfolio.html?cat=…`
+- Portfolio also has an Outdoor product lane → `portfolio.html?cat=outdoor` (product brands only; destinations stay in Spotlights)
 - Do not re-add the footer slogan “Built different. Built to last.”
 - Visitor-facing copy: no hyphens, en dashes, or em dashes unless truly required (see `.cursor/rules/no-hyphens-in-copy.mdc`)
 - Do not call Gasworks a “production company” or “production house” in site copy

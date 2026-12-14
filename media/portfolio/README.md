@@ -64,3 +64,16 @@ Replace `01.jpg`–`11.jpg` with updated thumbnails from each client folder on t
 | 01 | Burton | `Immersive/BurtonImmersions_Website.mp4` + `BurrtonImmersionsCover copy.jpg` |
 | 02 | Immersions reel | `Immersive/Immersions_Replace_Aug2026.mp4` + `Music_Cover_Web.jpg` |
 | 03 | Broadcast | `Immersive/Broadcast_Web.mp4` + `Broadcast_Thumbnail.jpg` |
+
+## Outdoor index (current)
+
+Product brands only. Reuses existing Spotlights / Immersions media. Destinations (Powder Mountain, Brighton, Snowbird) and teams (USA Nordic, U.S. Ski & Snowboard) stay in Spotlights / logos.
+
+| Tile | Client | Media source |
+|------|--------|--------------|
+| 1 | Suunto | `spotlights/24` |
+| 2 | BCA | `spotlights/21` |
+| 3 | Burton | `immersions/01` |
+| 4 | Nathan | `spotlights/19` |
+
+Outdoor logo strip is held until those credits are verified in `js/credits.js` (all six are still TODO).
