@@ -160,10 +160,10 @@
   });
 
   const COPY = {
-    qualified: ["You’re a fit. Pick a time.", "It’s a 20 minute call. You’ll leave with a rough scope, a budget range and a next step. We’ll send the guide once we’ve looked at your project."],
-    qualified_wait: ["You’re a fit.", "We’ll email you within one business day to set up your Campaign Planning Call."],
+    qualified: ["Looks like a good fit. Pick a time.", "It’s a 20 minute call. You’ll leave with a rough scope, a budget range and a next step."],
+    qualified_wait: ["Looks like a good fit.", "We’ll email you within one business day to set up your Campaign Planning Call."],
     review: ["Thanks. We’ll take a look.", "We’ll read through this and reply within one business day."],
-    nurture: ["Thanks. We’ll take a look.", "We’ll read through your project. If the guide would help, we’ll email it to you."],
+    nurture: ["Thanks. We’ll take a look.", "We’ll read through your project and email you if we can help."],
   };
 
   const https = (u) => { try { return new URL(u).protocol === "https:"; } catch { return false; } };
