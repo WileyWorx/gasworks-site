@@ -4784,3 +4784,203 @@ body.is-project-modal-open {
     align-items: center;
   }
 }
+
+/* City landing pages (/video-production/*), built by scripts/build-city-pages.mjs */
+.city-hero {
+  padding: calc(var(--header-offset) + var(--space-2xl)) 0 var(--space-2xl);
+}
+
+.city-hero__grid {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.city-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.city-hero__name {
+  color: var(--accent);
+}
+
+.city-hero__intro {
+  max-width: 46ch;
+  margin: var(--space-lg) 0 0;
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+}
+
+.city-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-xl) 0 0;
+}
+
+.city-hero__media {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
+}
+
+.city-hero__media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.city-section {
+  padding: var(--space-2xl) 0;
+}
+
+.city-work {
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-card-min), 1fr));
+}
+
+.city-work__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.city-work__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.city-work__meta .work-tile__title {
+  margin: 0;
+}
+
+.city-ideas,
+.city-steps {
+  display: grid;
+  gap: var(--space-xl);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-ideas__item,
+.city-steps__item {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line-strong);
+}
+
+.city-ideas__title,
+.city-steps__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.city-ideas__text,
+.city-steps__text {
+  max-width: 52ch;
+  margin: var(--space-sm) 0 0;
+  color: var(--text-muted);
+}
+
+.city-makes {
+  margin: var(--space-xl) 0 0;
+  font-size: var(--text-md);
+}
+
+.city-filming {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.city-filming__body p {
+  max-width: 62ch;
+  margin: 0 0 var(--space-md);
+}
+
+.city-filming__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.city-faq {
+  display: grid;
+  gap: var(--space-lg);
+  margin: 0;
+}
+
+.city-faq dt {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.city-faq dd {
+  max-width: 62ch;
+  margin: var(--space-xs) 0 0;
+  color: var(--text-muted);
+}
+
+.footer-cities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--space-md);
+  width: 100%;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.footer-cities__label {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+.footer-cities__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  color: inherit;
+}
+
+a.footer-cities__link:hover {
+  color: var(--text);
+}
+
+@media (min-width: 1024px) {
+  /* bp-md */
+  .city-hero__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+
+  .city-ideas,
+  .city-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .city-filming {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+}
