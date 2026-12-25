@@ -1298,6 +1298,12 @@
   const inquirySuccess = document.querySelector("[data-inquiry-success]");
   const INQUIRY_TO = "hello@wearegasworks.com";
   if (inquiryForm && inquiryRoot && inquirySuccess) {
+    // Packages page: "Ask about X" picks that package in the form.
+    document.querySelectorAll("[data-package]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        inquiryForm.querySelector('[name="project_type"]').value = link.dataset.package;
+      });
+    });
     inquiryForm.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!inquiryForm.reportValidity()) return;

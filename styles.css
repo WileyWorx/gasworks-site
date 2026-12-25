@@ -4942,6 +4942,69 @@ body.is-project-modal-open {
   color: var(--text-muted);
 }
 
+.city-steps__link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Packages page */
+.packages__list {
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.package {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-xl) 0;
+  border-top: 1px solid var(--line-strong);
+  scroll-margin-top: var(--header-offset);
+}
+
+.package__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.package__line {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-lg);
+}
+
+.package__fit {
+  max-width: 46ch;
+  margin: var(--space-md) 0 0;
+  color: var(--text-muted);
+}
+
+.package__fit strong {
+  color: var(--text);
+}
+
+.package__gets,
+.package__facts {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.package__facts {
+  color: var(--text-muted);
+}
+
+.package__ask {
+  margin-top: var(--space-lg);
+}
+
 .footer-cities {
   display: flex;
   flex-wrap: wrap;
@@ -4978,6 +5041,15 @@ a.footer-cities__link:hover {
   .city-ideas,
   .city-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .packages__two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .package {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: var(--space-2xl);
   }
 
   .city-filming {

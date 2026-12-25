@@ -216,7 +216,7 @@ ${c.ideas.map(([h, t]) => `            <div class="city-ideas__item">\n         
           <h2 class="section__title" id="city-how-title">How it works</h2>
           <ol class="city-steps">
             <li class="city-steps__item"><h3 class="city-steps__title">Scoping call</h3><p class="city-steps__text">Tell us what it’s for, where it runs and when you need it.</p></li>
-            <li class="city-steps__item"><h3 class="city-steps__title">A clear bid</h3><p class="city-steps__text">The crew, the schedule and everything you get at the end, laid out before you commit.</p></li>
+            <li class="city-steps__item"><h3 class="city-steps__title">A clear bid</h3><p class="city-steps__text">The crew, the schedule and everything you get at the end, laid out before you commit. <a class="city-steps__link" href="/packages">See our packages</a></p></li>
             <li class="city-steps__item"><h3 class="city-steps__title">A crew built for the job</h3><p class="city-steps__text">Local or traveled in, picked because their work already fits yours.</p></li>
           </ol>
         </div>
@@ -293,7 +293,7 @@ fs.mkdirSync(file("video-production"), { recursive: true });
 for (const c of cities) fs.writeFileSync(file(`video-production/${c.slug}.html`), page(c));
 
 const block = /<!-- cities:start[\s\S]*?<!-- cities:end -->/;
-for (const name of ["index.html", "portfolio.html", "process.html"]) {
+for (const name of ["index.html", "portfolio.html", "process.html", "packages.html"]) {
   const html = read(name);
   const next = block.test(html)
     ? html.replace(block, () => footerCities())
