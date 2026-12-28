@@ -76,6 +76,10 @@
       return false;
     }
     ringEl.style.setProperty("--n", String(items.length));
+    /* The 3D ring sizes each face from the logo count. With only a few logos the
+       faces collapse (zero width at 1), so short lists sit in a plain row. */
+    var carousel = ringEl.closest(".logo-carousel");
+    if (carousel) carousel.classList.toggle("logo-carousel--row", items.length < 6);
     items.forEach(function (entry, i) {
       ringEl.appendChild(buildFace(entry, i));
     });

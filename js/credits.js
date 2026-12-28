@@ -141,6 +141,13 @@
       logoSrc: "/media/clients/amangiri.png?v=20260819-logos",
       attribution: "TODO",
       projectSlug: null
+    },
+    {
+      slug: "nyfw",
+      name: "New York Fashion Week",
+      logoSrc: "/media/clients/nyfw.svg?v=20261228",
+      attribution: "TODO",
+      projectSlug: null
     }
   ];
 

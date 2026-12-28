@@ -24,6 +24,7 @@ Drop the official **transparent‑background PNGs** (or SVGs) for each brand her
 | Nissan | `nissan.png` |
 | Suunto | `suunto.png` |
 | Amangiri | `amangiri.png` |
+| New York Fashion Week | `nyfw.svg` |
 
 ## File specs
 
@@ -53,5 +54,6 @@ Every brand below has a public press / brand assets page. Always pull from the o
 - Columbia — Columbia Sportswear press portal
 - Advanced Gloves — request through brand contact
 - Powder Mountain — `powdermountain.com` brand assets / press contact
+- New York Fashion Week — `nyfw.com` site header (the NYFW: The Shows mark), recolored white. Permission to display not confirmed
 
 If a brand requires written approval to display their mark, get it before launch.
