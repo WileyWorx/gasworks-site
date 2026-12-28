@@ -1029,8 +1029,9 @@ a:hover {
 }
 
 .section--logos {
-  overflow-x: clip;
-  overflow-y: visible;
+  /* No clip here: with the scroll tilt it stops the reveal observer from ever
+     firing. .logo-carousel clips its own sides. */
+  overflow: visible;
   padding-top: clamp(2.5rem, 5vw, 4rem);
   padding-bottom: clamp(1rem, 3vw, 2rem);
   background: transparent;
@@ -1200,6 +1201,36 @@ a:hover {
   line-height: 1.2;
   text-align: center;
   opacity: 0.82;
+}
+
+/* Short lists: a static centered row instead of the 3D ring (see js/credits-ui.js) */
+.logo-carousel--row .logo-carousel__viewport,
+.logo-carousel--row .logo-carousel__scene {
+  min-height: 0;
+}
+
+.logo-carousel--row .logo-carousel__ring {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+  width: auto;
+  height: auto;
+  padding: 0 1rem;
+  animation: none;
+  transform: none;
+}
+
+.logo-carousel--row .logo-carousel__face {
+  position: static;
+  width: auto;
+  margin: 0;
+  transform: none;
+}
+
+.logo-carousel--row .logo-carousel__panel img {
+  width: clamp(150px, 40vw, 260px);
+  max-width: 100%;
 }
 
 @keyframes logoCarouselSpin {
@@ -4180,7 +4211,7 @@ body.page-portfolio {
       "fp shrike salt"
       "hc shrike mfm"
       "bu isr sd"
-      "tiwypsl . .";
+      "tiwypsl mimic mimic";
   }
 
   .narratives-cell--fp { grid-area: fp; }
@@ -4192,6 +4223,7 @@ body.page-portfolio {
   .narratives-cell--bu { grid-area: bu; }
   .narratives-cell--sd { grid-area: sd; }
   .narratives-cell--tiwypsl { grid-area: tiwypsl; }
+  .narratives-cell--mimic { grid-area: mimic; }
 
   .portfolio-grid--narratives .narratives-cell--fp .portfolio-card,
   .portfolio-grid--narratives .narratives-cell--salt .portfolio-card,
