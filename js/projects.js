@@ -84,7 +84,7 @@
     },
     {
       slug: "kiltech",
-      title: "Kiltech",
+      title: "killtec",
       client: "TODO",
       year: "TODO",
       lane: "Spotlights",

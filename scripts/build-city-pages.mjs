@@ -19,7 +19,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const PROJECTS = {
   lincoln: ["Lincoln", "Automotive"],
   mastercard: ["Mastercard", "Brand"],
-  kiltech: ["Kiltech", "Commercial"],
+  kiltech: ["killtec", "Commercial"],
   spin360: ["Spin360", "Product"],
   "amici-dion": ["Amici Dion", "Brand"],
   suunto: ["Suunto", "Outdoor product"],
