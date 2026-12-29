@@ -32,3 +32,11 @@ test("bots are dropped quietly", async () => {
   assert.equal(r.json.ok, true);
   assert.equal(r.calls.length, 0);
 });
+test("city pages say where the note came from", async () => {
+  const r = await call({ ...good, project_type: "Spot", city: "San Diego", source: "city page" });
+  assert.equal(r.calls[0].note.project_type, "Spot | Sent from the San Diego page");
+  const bare = await call({ ...good, city: "Denver" });
+  assert.equal(bare.calls[0].note.project_type, "Sent from the Denver page");
+  const junk = await call({ ...good, city: "<b>x</b>" });
+  assert.equal(junk.calls[0].note.project_type, "");
+});

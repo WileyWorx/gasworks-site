@@ -1,0 +1,472 @@
+[
+  {
+    "slug": "denver",
+    "name": "Denver",
+    "lead": "kiltech",
+    "work": [
+      "kiltech",
+      "suunto",
+      "lincoln",
+      "powmow",
+      "amici-dion",
+      "mastercard"
+    ],
+    "intro": "Brand campaigns, commercials and content for Denver companies, from the Front Range to the high country.",
+    "ideas": [
+      [
+        "Outdoor and fitness",
+        "A product story with real athletes, shot where people actually use the gear. One day can cover the hero film, the cutdowns and the stills."
+      ],
+      [
+        "Restaurants and consumer brands",
+        "Food and people in the same frame. We plan the menu shots and the social cuts together so nothing gets shot twice."
+      ],
+      [
+        "Software and services",
+        "Customer stories and launch films that show the person using the product before they show the screen."
+      ]
+    ],
+    "filming": {
+      "office": "Public Event and Film Permitting at Denver Arts and Venues",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Public-Event-Film-Permitting/Film",
+      "text": [
+        "Small handheld shoots can often stay simple in Denver. Bigger gear, bigger groups or blocking a sidewalk will bring in a city permit.",
+        "The mountain parks have their own limits. Drones aren’t allowed there and only a few crew can be on a trail at once, so we plan those days differently from a street shoot."
+      ]
+    }
+  },
+  {
+    "slug": "san-francisco",
+    "name": "San Francisco",
+    "lead": "lincoln-spot",
+    "work": [
+      "mastercard",
+      "lincoln",
+      "spin360",
+      "kiltech",
+      "amici-dion",
+      "suunto"
+    ],
+    "intro": "Launch films, brand campaigns and product content for Bay Area companies that need work as sharp as their product.",
+    "ideas": [
+      [
+        "Product launches",
+        "A launch film built around the one thing people need to understand, with shorter cuts ready for the same morning."
+      ],
+      [
+        "Apps and wellness",
+        "Real people in real routines, with the app where it belongs in the story. Screens get captured clean and added in post."
+      ],
+      [
+        "Beauty and consumer goods",
+        "Controlled light, close detail and a look that holds up from a phone to a store display."
+      ]
+    ],
+    "filming": {
+      "office": "Film SF",
+      "url": "https://www.sf.gov/step-by-step--get-permit-film-san-francisco",
+      "text": [
+        "Film SF handles permits on city property and needs proof of insurance before it will process one.",
+        "Some of the best known views sit on other land. Baker Beach, Ocean Beach and Crissy Field belong to the National Park Service, which doesn’t allow drones, and the Presidio Trust runs its own permits. We sort out who owns the view before we build the schedule."
+      ]
+    }
+  },
+  {
+    "slug": "chicago",
+    "name": "Chicago",
+    "lead": "amici",
+    "work": [
+      "lincoln",
+      "kiltech",
+      "mastercard",
+      "broadcast",
+      "amici-dion",
+      "spin360"
+    ],
+    "intro": "Commercials and brand campaigns for Chicago brands, from food and beverage to fitness and tech.",
+    "ideas": [
+      [
+        "Food and beverage",
+        "Appetite shots, pours and people. We bring in the stylist and the tabletop kit the product needs."
+      ],
+      [
+        "Sporting goods and fitness",
+        "Fast camera work with athletes who can do it for real, then stills from the same setups."
+      ],
+      [
+        "Manufacturing and business services",
+        "Plants, crews and process filmed like they matter. Good for sales, recruiting and the front page of your site."
+      ]
+    ],
+    "filming": {
+      "office": "Chicago Film Office",
+      "url": "https://www.chicago.gov/city/en/depts/dca/supp_info/permits.html",
+      "text": [
+        "The Chicago Film Office covers city streets and sidewalks and asks for insurance that names the City.",
+        "The Park District, Navy Pier, Millennium Park and the CTA each run their own approvals. A day that moves between the lakefront and the train can mean several permits, so we lock locations early."
+      ]
+    }
+  },
+  {
+    "slug": "boston",
+    "name": "Boston",
+    "lead": "lincoln-spot",
+    "work": [
+      "lincoln",
+      "suunto",
+      "mastercard",
+      "spin360",
+      "amici-dion",
+      "broadcast"
+    ],
+    "intro": "Brand films and campaigns for Boston companies, built around a clear story and a plan for where it runs.",
+    "ideas": [
+      [
+        "Footwear and apparel",
+        "Movement, texture and a reason to care. We cast people who already run, train or live in the product."
+      ],
+      [
+        "Health and biotech",
+        "Complicated work explained by the people who do it, with approvals and privacy planned before the shoot day."
+      ],
+      [
+        "Education and software",
+        "Interviews and course content that stay watchable, filmed in batches so a full series comes out of a short schedule."
+      ]
+    ],
+    "filming": {
+      "office": "Mayor’s Office of Tourism, Sports, and Entertainment",
+      "url": "https://www.boston.gov/departments/tourism-sports-and-entertainment/how-apply-film-boston",
+      "text": [
+        "Boston asks for proof of insurance and a security bond, and more than one city department can be involved in a single shoot.",
+        "State parkland is separate and goes through the Department of Conservation and Recreation. We check which side of that line a location falls on first."
+      ]
+    }
+  },
+  {
+    "slug": "san-diego",
+    "name": "San Diego",
+    "lead": "amici",
+    "work": [
+      "suunto",
+      "kiltech",
+      "amici-dion",
+      "mastercard",
+      "lincoln",
+      "live-events"
+    ],
+    "intro": "Commercials, lifestyle campaigns and social content for San Diego brands, on the coast or anywhere else.",
+    "ideas": [
+      [
+        "Fitness and lifestyle",
+        "Early starts, good light and people who move well. We plan the day around the sun and the tide."
+      ],
+      [
+        "Beer, food and restaurants",
+        "The pour, the plate and the room. Enough coverage for a spot and a few months of posts."
+      ],
+      [
+        "Medical devices and health",
+        "Patient stories told with care, next to clear product shots your sales team can use."
+      ]
+    ],
+    "localCrew": true,
+    "filming": {
+      "office": "San Diego Film Office",
+      "url": "https://www.sandiego.gov/specialevents-filming/filming",
+      "text": [
+        "The San Diego Film Office handles city permits, and insurance has to name the City.",
+        "City beaches and parks use a separate Parks and Recreation application. If the ocean is in the shot, we plan for both."
+      ]
+    }
+  },
+  {
+    "slug": "orlando",
+    "name": "Orlando",
+    "lead": "brighton",
+    "work": [
+      "live-events",
+      "brighton",
+      "powmow",
+      "lincoln",
+      "broadcast",
+      "amici-dion"
+    ],
+    "intro": "Campaigns for Orlando hospitality, tourism and entertainment brands that need guests to feel it before they book.",
+    "ideas": [
+      [
+        "Hotels and resorts",
+        "Rooms, pools, food and the people enjoying them, scheduled around your guests so the property stays open."
+      ],
+      [
+        "Attractions and entertainment",
+        "Reactions first. We use small, quick crews on the floor and save the big camera moves for before you open."
+      ],
+      [
+        "Meetings and events",
+        "Multiple cameras for the room, plus a short film that sells next year while this one is still fresh."
+      ]
+    ],
+    "filming": {
+      "office": "Orlando Film Commission",
+      "url": "https://orlando.org/l/film-orlando/one-stop-permitting/",
+      "text": [
+        "The Orlando Film Commission is one point of contact for permits across the area, which makes a shoot with several locations easier to run.",
+        "Orange County parks need much more notice than city streets. Flying a drone in a city park takes the park manager’s permission."
+      ]
+    }
+  },
+  {
+    "slug": "austin",
+    "name": "Austin",
+    "lead": "kiltech",
+    "work": [
+      "suunto",
+      "kiltech",
+      "live-events",
+      "mastercard",
+      "spin360",
+      "lincoln"
+    ],
+    "intro": "Brand campaigns and content for Austin’s fast growing consumer and tech brands.",
+    "ideas": [
+      [
+        "Drinks and nutrition",
+        "Color, energy and a clear look at the can. We shoot the retail stills and the social cuts on the same set."
+      ],
+      [
+        "Outdoor and home products",
+        "Show it getting used hard, then show it looking good. Both belong in the campaign."
+      ],
+      [
+        "Consumer apps",
+        "Short ads with a joke or a real problem up top, made in versions so you can test which one works."
+      ]
+    ],
+    "filming": {
+      "office": "Film production permits at the City of Austin",
+      "url": "https://www.austintexas.gov/arts-culture/film-production-austin-city-permits",
+      "text": [
+        "Austin splits permits by location. Streets and sidewalks go through one office and city parks go through another, and both want proof of insurance.",
+        "Drone work gets its own review by the police department, so we decide early whether the aerial shot earns its place."
+      ]
+    }
+  },
+  {
+    "slug": "nashville",
+    "name": "Nashville",
+    "lead": "powmow",
+    "work": [
+      "live-events",
+      "amici-dion",
+      "powmow",
+      "lincoln",
+      "kiltech",
+      "brighton"
+    ],
+    "intro": "Commercials and brand campaigns for Nashville hospitality, entertainment and consumer brands.",
+    "ideas": [
+      [
+        "Hotels and restaurants",
+        "The room at its best hour, with people who look like they want to be there. Built for bookings and social."
+      ],
+      [
+        "Live music and venues",
+        "Multi camera coverage of the show, and the backstage moments that make people buy the next ticket."
+      ],
+      [
+        "Footwear, apparel and outdoor",
+        "The product in use, with a look that could only belong to your brand."
+      ]
+    ],
+    "filming": {
+      "office": "Film permits at Metro Nashville",
+      "url": "https://www.nashville.gov/departments/mayor/office-entertainment/permits",
+      "text": [
+        "Metro Nashville permits filming on its streets and property and asks for insurance that names Metro. Metro parks need a second permit of their own.",
+        "Drones can’t take off or land on most Metro property, so aerials usually start from private land with the owner’s permission."
+      ]
+    }
+  },
+  {
+    "slug": "miami",
+    "name": "Miami",
+    "lead": "brighton",
+    "work": [
+      "amici-dion",
+      "live-events",
+      "lincoln",
+      "powmow",
+      "kiltech",
+      "brighton"
+    ],
+    "intro": "Hospitality, travel and lifestyle campaigns for Miami brands, made to look as good as the place.",
+    "ideas": [
+      [
+        "Hotels and dining",
+        "Morning light in the rooms, late light by the water, dinner after dark. One schedule that gets all three."
+      ],
+      [
+        "Cruise and travel",
+        "The trip as a guest would remember it, cut for broadcast, onboard screens and social."
+      ],
+      [
+        "Fitness and nightlife",
+        "Dark rooms and fast movement, lit so faces and product still read on a phone."
+      ]
+    ],
+    "filming": {
+      "office": "Miami Film and Entertainment Office",
+      "url": "https://www.miami.gov/Permits-Construction/Filming-and-Events/Get-a-Film-Permit",
+      "text": [
+        "Miami is several places on paper. The City of Miami, Miami Beach and the county each have a film office and each issues its own permits.",
+        "A hotel on the beach and a street in Wynwood can mean two separate applications. We map that out before anyone books travel."
+      ]
+    }
+  },
+  {
+    "slug": "washington-dc",
+    "name": "Washington DC",
+    "lead": "lincoln-spot",
+    "work": [
+      "mastercard",
+      "lincoln",
+      "broadcast",
+      "spin360",
+      "suunto",
+      "amici-dion"
+    ],
+    "intro": "Campaign films and brand stories for Washington DC associations, nonprofits and mission driven brands.",
+    "ideas": [
+      [
+        "Associations",
+        "Member stories, conference openers and annual campaigns planned as one library so each shoot day does more."
+      ],
+      [
+        "Nonprofits",
+        "A real person at the center and a clear thing to do at the end. We take care with consent and with how people are shown."
+      ],
+      [
+        "Public awareness",
+        "Messages that have to be right the first time, with room in the schedule for legal and partner review."
+      ]
+    ],
+    "filming": {
+      "office": "DC Office of Cable Television, Film, Music and Entertainment",
+      "url": "https://entertainment.dc.gov/page/who-to-call",
+      "text": [
+        "The city permits its own streets and parks. The National Mall belongs to the National Park Service, and the Capitol grounds are controlled by the Capitol Police.",
+        "Drones are off the table across the whole area without specific approval from the FAA. When a script calls for an aerial, we find another way to get the scale."
+      ]
+    }
+  },
+  {
+    "slug": "new-york",
+    "name": "New York",
+    "lead": "amici",
+    "work": [
+      "mastercard",
+      "amici-dion",
+      "lincoln",
+      "kiltech",
+      "live-events",
+      "spin360"
+    ],
+    "intro": "Commercials and brand campaigns for New York brands and agencies, with a crew built for each job.",
+    "ideas": [
+      [
+        "Agencies",
+        "You bring the board. We bring the director, the crew and the producer who answers the phone."
+      ],
+      [
+        "Fashion and beauty",
+        "Motion and stills from one lighting plan, so the campaign looks like one campaign."
+      ],
+      [
+        "Finance, tech and real estate",
+        "Customer stories, office films and launch spots that sound like a person wrote them."
+      ]
+    ],
+    "filming": {
+      "office": "Film Office at the Mayor’s Office of Media and Entertainment",
+      "url": "https://www.nyc.gov/site/mome/permits/when-permit-required.page",
+      "text": [
+        "A small shoot with a handheld camera or a tripod often needs no city permit, as long as it doesn’t take over public space or need parking for production vehicles.",
+        "Subways, airports, state parks and federal sites all need their own permission. That difference can decide whether a location is worth it."
+      ]
+    }
+  },
+  {
+    "slug": "los-angeles",
+    "name": "Los Angeles",
+    "lead": "kiltech",
+    "work": [
+      "kiltech",
+      "lincoln",
+      "suunto",
+      "mastercard",
+      "amici-dion",
+      "live-events"
+    ],
+    "intro": "Commercials, brand campaigns and social content for LA brands and agencies.",
+    "ideas": [
+      [
+        "Beauty and fashion",
+        "A clean set, a strong look and enough versions to feed every placement."
+      ],
+      [
+        "Food, drinks and consumer goods",
+        "Comedy, tabletop or both. The product stays the star and the ad still feels like something worth watching."
+      ],
+      [
+        "Agencies and creative teams",
+        "Full production or just the pieces you’re missing, from line producing to the finish."
+      ]
+    ],
+    "localCrew": true,
+    "filming": {
+      "office": "FilmLA",
+      "url": "https://filmla.com/about-us/",
+      "text": [
+        "FilmLA is the official film office for both the City and the County, and both the City and FilmLA have to be named on the insurance.",
+        "State beaches, state parks and freeways go through the California Film Commission instead. A beach day starts with finding out whose beach it is."
+      ]
+    }
+  },
+  {
+    "slug": "tampa",
+    "name": "Tampa",
+    "lead": "powmow",
+    "work": [
+      "lincoln",
+      "suunto",
+      "broadcast",
+      "live-events",
+      "spin360",
+      "kiltech"
+    ],
+    "intro": "Brand campaigns and commercials for Tampa Bay companies in hospitality, fitness, health and tech.",
+    "ideas": [
+      [
+        "Fitness clubs and events",
+        "Real members and real effort, filmed around open hours, with cuts for national and local ads."
+      ],
+      [
+        "Hospitality and restaurants",
+        "Property films and food content from one visit, sorted by season so you can use it all year."
+      ],
+      [
+        "Health and home services",
+        "Trust is the whole job here. We film the people customers will actually meet."
+      ]
+    ],
+    "filming": {
+      "office": "Film Tampa Bay",
+      "url": "https://app2.apply4.com/filmapp/usa/tampabay",
+      "text": [
+        "Film Tampa Bay handles permits for the City of Tampa and Hillsborough County, along with Plant City and Temple Terrace, so one application process covers a lot of ground.",
+        "Insurance has to be approved and on file first, and the wording changes with the location. We settle locations before the paperwork starts."
+      ]
+    }
+  }
+]

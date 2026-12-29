@@ -21,6 +21,9 @@ module.exports = async function handler(req, res) {
 
   const note = Object.fromEntries(Object.entries(FIELDS).map(([k, max]) => [k, clean(body[k], max)]));
   for (const k of ["name", "email", "phone", "website", "project_type"]) note[k] = note[k].replace(/\n/g, " ");
+  // City landing pages say where the note came from. It rides on project_type so the engine needs no change.
+  const city = clean(body.city, 40);
+  if (/^[A-Za-z ]+$/.test(city)) note.project_type = [note.project_type, `Sent from the ${city} page`].filter(Boolean).join(" | ");
   if (!note.name || !note.project_brief || !/^[^\s@,;<>"]+@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(note.email)) {
     return res.status(400).json({ ok: false });
   }

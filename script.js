@@ -1298,6 +1298,12 @@
   const inquirySuccess = document.querySelector("[data-inquiry-success]");
   const INQUIRY_TO = "hello@wearegasworks.com";
   if (inquiryForm && inquiryRoot && inquirySuccess) {
+    // Packages page: "Ask about X" picks that package in the form.
+    document.querySelectorAll("[data-package]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        inquiryForm.querySelector('[name="project_type"]').value = link.dataset.package;
+      });
+    });
     inquiryForm.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!inquiryForm.reportValidity()) return;
@@ -1314,10 +1320,9 @@
         "Phone: " + val("phone"),
         "Website: " + (val("website") || "n/a"),
         "Project type: " + (val("project_type") || "n/a"),
-        "",
-        "Message:",
-        val("project_brief"),
       ];
+      if (val("city")) lines.push("Sent from: " + val("city") + " page");
+      lines.push("", "Message:", val("project_brief"));
       const mailto =
         "mailto:" +
         INQUIRY_TO +
@@ -1341,7 +1346,7 @@
         if (!sent) window.location.href = mailto;
       };
       const body = {};
-      ["name", "email", "phone", "website", "project_type", "project_brief", "fax"].forEach(function (k) { body[k] = val(k); });
+      ["name", "email", "phone", "website", "project_type", "project_brief", "fax", "city", "source"].forEach(function (k) { body[k] = val(k); });
       fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json(); })
         .then(function (d) { showDone(d && d.ok === true); })
